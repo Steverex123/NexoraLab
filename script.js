@@ -216,6 +216,117 @@ window.addEventListener("scroll", handleScroll);
 
 handleScroll();
 
+// Reveal selected content as it enters view without hiding content when
+// JavaScript, IntersectionObserver, or reduced-motion settings prevent it.
+const prefersReducedMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!window.gsap) {
+    console.warn("GSAP did not load; button and About-panel motion is unavailable.");
+} else if (!prefersReducedMotion) {
+    const gsapButtons = document.querySelectorAll(
+        ".header-cta, .mobile-cta, .hero-primary, .hero-secondary, " +
+        ".about-link, .ceo-primary, .contact-submit, .footer-email-form button"
+    );
+
+    gsapButtons.forEach((button) => {
+        const arrow = button.querySelector("span");
+        const animateIn = () => {
+            window.gsap.to(button, {
+                y: -3,
+                scale: 1.02,
+                duration: 0.22,
+                ease: "power2.out",
+                overwrite: "auto"
+            });
+
+            if (arrow) {
+                window.gsap.to(arrow, {
+                    x: 4,
+                    duration: 0.22,
+                    ease: "power2.out",
+                    overwrite: "auto"
+                });
+            }
+        };
+        const animateOut = () => {
+            window.gsap.to(button, {
+                y: 0,
+                scale: 1,
+                duration: 0.28,
+                ease: "power2.out",
+                overwrite: "auto"
+            });
+
+            if (arrow) {
+                window.gsap.to(arrow, {
+                    x: 0,
+                    duration: 0.24,
+                    ease: "power2.out",
+                    overwrite: "auto"
+                });
+            }
+        };
+
+        button.addEventListener("pointerenter", (event) => {
+            if (event.pointerType !== "touch") animateIn();
+        });
+        button.addEventListener("pointerleave", animateOut);
+        button.addEventListener("focus", animateIn);
+        button.addEventListener("blur", animateOut);
+    });
+
+    const aboutVisual = document.querySelector(".about-visual");
+    if (aboutVisual) {
+        const pillars = aboutVisual.querySelectorAll(".about-pillar");
+        aboutVisual.addEventListener("pointerenter", (event) => {
+            if (event.pointerType === "touch") return;
+            window.gsap.to(pillars, {
+                y: -4,
+                stagger: 0.06,
+                duration: 0.25,
+                ease: "power2.out",
+                overwrite: "auto"
+            });
+        });
+        aboutVisual.addEventListener("pointerleave", () => {
+            window.gsap.to(pillars, {
+                y: 0,
+                stagger: 0.035,
+                duration: 0.28,
+                ease: "power2.out",
+                overwrite: "auto"
+            });
+        });
+    }
+}
+
+const revealObserver = "IntersectionObserver" in window && !prefersReducedMotion
+    ? new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" })
+    : null;
+
+function observeRevealTargets(targets) {
+    if (!revealObserver) return;
+
+    targets.forEach((target) => {
+        target.classList.add("reveal-on-scroll");
+        revealObserver.observe(target);
+    });
+}
+
+observeRevealTargets(document.querySelectorAll(
+    ".about-process > *, .service-panel.active .service-card, .ceo-copy, " +
+    ".ceo-portrait-wrap, .team-card, .contact-intro, .contact-form-wrapper, " +
+    ".location-copy, .location-map"
+));
+
 
 // =========================
 // SERVICE TABS
@@ -258,6 +369,7 @@ serviceTabs.forEach((tab) => {
 
         if (targetPanel) {
             targetPanel.classList.add("active");
+            observeRevealTargets(targetPanel.querySelectorAll(".service-card"));
         }
 
     });

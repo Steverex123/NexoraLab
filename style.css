@@ -878,302 +878,6 @@ body {
 
 
 /* =========================
-   ABSTRACT VISUAL
-========================= */
-
-.about-visual {
-    width: 100%;
-    max-width: 570px;
-    height: 500px;
-
-    position: relative;
-
-    margin-left: auto;
-
-    border-radius: 28px;
-
-    background:
-        radial-gradient(circle at 25% 25%,
-            rgba(124, 58, 237, 0.12),
-            transparent 35%),
-        radial-gradient(circle at 80% 75%,
-            rgba(37, 99, 235, 0.13),
-            transparent 40%),
-        #f8f7ff;
-
-    border: 1px solid #ece9f8;
-
-    overflow: hidden;
-
-    isolation: isolate;
-}
-
-
-/* =========================
-   VISUAL GRID
-========================= */
-
-.visual-grid {
-    position: absolute;
-    inset: 0;
-
-    background-image:
-        linear-gradient(rgba(124, 58, 237, 0.055) 1px,
-            transparent 1px),
-        linear-gradient(90deg,
-            rgba(124, 58, 237, 0.055) 1px,
-            transparent 1px);
-
-    background-size: 42px 42px;
-
-    mask-image: linear-gradient(to bottom,
-            black 0%,
-            transparent 90%);
-
-    z-index: -1;
-}
-
-
-/* =========================
-   GLOW
-========================= */
-
-.visual-glow {
-    position: absolute;
-
-    width: 280px;
-    height: 280px;
-
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    background: linear-gradient(135deg,
-            rgba(124, 58, 237, 0.30),
-            rgba(37, 99, 235, 0.25));
-
-    filter: blur(70px);
-
-    border-radius: 50%;
-
-    z-index: -1;
-}
-
-
-/* =========================
-   ORBITS
-========================= */
-
-.visual-orbit {
-    position: absolute;
-
-    top: 50%;
-    left: 50%;
-
-    border: 1px solid rgba(124, 58, 237, 0.18);
-
-    border-radius: 50%;
-
-    transform: translate(-50%, -50%) rotate(-25deg);
-}
-
-.orbit-one {
-    width: 330px;
-    height: 170px;
-}
-
-.orbit-two {
-    width: 420px;
-    height: 220px;
-
-    transform: translate(-50%, -50%) rotate(35deg);
-
-    border-color: rgba(37, 99, 235, 0.14);
-}
-
-
-/* =========================
-   MAIN ABSTRACT SHAPE
-========================= */
-
-.visual-shape {
-    position: absolute;
-
-    width: 210px;
-    height: 210px;
-
-    top: 50%;
-    left: 50%;
-
-    transform:
-        translate(-50%, -50%) rotate(35deg);
-
-    border-radius: 42px;
-
-    background: linear-gradient(135deg,
-            #7c3aed 0%,
-            #6366f1 48%,
-            #2563eb 100%);
-
-    box-shadow:
-        0 30px 70px rgba(99, 102, 241, 0.25),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
-
-    animation: floatingShape 6s ease-in-out infinite;
-}
-
-.visual-shape::before {
-    content: "";
-
-    position: absolute;
-
-    inset: 18px;
-
-    border-radius: 34px;
-
-    background:
-        linear-gradient(135deg,
-            rgba(255, 255, 255, 0.22),
-            rgba(255, 255, 255, 0.03));
-
-    border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.shape-inner {
-    position: absolute;
-
-    width: 75px;
-    height: 75px;
-
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.16);
-
-    border: 1px solid rgba(255, 255, 255, 0.35);
-
-    backdrop-filter: blur(8px);
-}
-
-@keyframes floatingShape {
-
-    0%,
-    100% {
-        transform:
-            translate(-50%, -50%) rotate(35deg) translateY(0);
-    }
-
-    50% {
-        transform:
-            translate(-50%, -50%) rotate(40deg) translateY(-12px);
-    }
-}
-
-
-/* =========================
-   FLOATING DOTS
-========================= */
-
-.visual-dot {
-    position: absolute;
-
-    width: 9px;
-    height: 9px;
-
-    border-radius: 50%;
-
-    background: #7c3aed;
-
-    box-shadow:
-        0 0 0 6px rgba(124, 58, 237, 0.08),
-        0 0 20px rgba(124, 58, 237, 0.35);
-}
-
-.dot-one {
-    top: 22%;
-    left: 20%;
-}
-
-.dot-two {
-    top: 25%;
-    right: 20%;
-
-    background: #2563eb;
-
-    box-shadow:
-        0 0 0 6px rgba(37, 99, 235, 0.08),
-        0 0 20px rgba(37, 99, 235, 0.35);
-}
-
-.dot-three {
-    bottom: 20%;
-    left: 25%;
-
-    width: 6px;
-    height: 6px;
-}
-
-
-/* =========================
-   VISUAL LABELS
-========================= */
-
-.visual-label {
-    position: absolute;
-
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    padding: 8px 12px;
-
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-
-    color: #4b5563;
-
-    background: rgba(255, 255, 255, 0.72);
-
-    border: 1px solid rgba(229, 231, 235, 0.8);
-
-    border-radius: 100px;
-
-    backdrop-filter: blur(10px);
-
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
-}
-
-.visual-label span {
-    width: 5px;
-    height: 5px;
-
-    border-radius: 50%;
-
-    background: #7c3aed;
-}
-
-.label-one {
-    top: 18%;
-    right: 14%;
-}
-
-.label-two {
-    bottom: 18%;
-    right: 12%;
-}
-
-.label-two span {
-    background: #2563eb;
-}
-
-
-/* =========================
    PROCESS
 ========================= */
 
@@ -3341,22 +3045,7 @@ body {
         height: 430px;
     }
 
-    .visual-shape {
-        width: 170px;
-        height: 170px;
-    }
-
-    .orbit-one {
-        width: 270px;
-        height: 140px;
-    }
-
-    .orbit-two {
-        width: 340px;
-        height: 180px;
-    }
-
-    .about-process {
+.about-process {
         margin-top: 90px;
     }
 
@@ -3414,32 +3103,8 @@ body {
         margin: 0;
     }
 
-    .visual-shape {
-        width: 155px;
-        height: 155px;
-    }
 
-    .orbit-one {
-        width: 250px;
-        height: 125px;
-    }
-
-    .orbit-two {
-        width: 310px;
-        height: 160px;
-    }
-
-    .label-one {
-        top: 14%;
-        right: 8%;
-    }
-
-    .label-two {
-        bottom: 14%;
-        right: 7%;
-    }
-
-    .about-process {
+.about-process {
         grid-template-columns: 1fr;
 
         margin-top: 80px;
@@ -3506,39 +3171,8 @@ body {
         border-radius: 22px;
     }
 
-    .visual-shape {
-        width: 125px;
-        height: 125px;
 
-        border-radius: 30px;
-    }
 
-    .visual-shape::before {
-        inset: 12px;
-
-        border-radius: 23px;
-    }
-
-    .shape-inner {
-        width: 48px;
-        height: 48px;
-    }
-
-    .orbit-one {
-        width: 210px;
-        height: 105px;
-    }
-
-    .orbit-two {
-        width: 260px;
-        height: 135px;
-    }
-
-    .visual-label {
-        padding: 6px 9px;
-
-        font-size: 7px;
-    }
 
     .process-item,
     .process-item:not(:first-child) {
@@ -4359,1684 +3993,281 @@ body.blog-page .header .mobile-menu .mobile-nav a.mobile-nav-link.blog-nav-link[
 @media(min-width:1400px){.ceo-container{max-width:1400px}.ceo-portrait-wrap{max-width:480px}}
 @media(prefers-reduced-motion:reduce){.ceo-portrait-wrap,.ceo-portrait-frame img,.ceo-primary,.ceo-profile-link{transition:none}}
 
-/* Our Team section */
-.team-section{position:relative;padding:clamp(76px,9vw,124px) clamp(20px,5vw,72px);background:#fff;overflow:hidden}
-.team-container{width:100%;max-width:1240px;margin:0 auto}
-.team-heading{text-align:center;max-width:680px;margin:0 auto 48px}
-.team-eyebrow{display:inline-block;color:#7c3aed;font-size:11px;font-weight:700;letter-spacing:.16em;margin-bottom:14px}
-.team-heading h2{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-.045em;margin:0 0 16px;color:#171521}
-.team-heading h2 span{color:#7c3aed}
-.team-heading p{color:#6b6875;font-size:16px;line-height:1.7;margin:0}
-.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.team-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:34px 24px 30px;border:1px solid #eceaf1;border-radius:20px;background:#fff;box-shadow:0 12px 34px rgba(24,18,45,.045);color:inherit;text-decoration:none;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-a.team-card:hover{transform:translateY(-6px);border-color:rgba(124,58,237,.35);box-shadow:0 20px 48px rgba(24,18,45,.10)}
-.team-avatar{position:relative;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin-bottom:22px;overflow:hidden;background:#eee9fb;border:1px solid rgba(124,58,237,.12)}
-.team-avatar:before{content:"";position:absolute;top:21px;width:29px;height:29px;border-radius:50%;background:#8c78b9}
-.team-avatar:after{content:"";position:absolute;bottom:-7px;width:64px;height:49px;border-radius:36px 36px 14px 14px;background:#8c78b9}
-.team-avatar.male{background:linear-gradient(145deg,#f1edff,#e5e1f4)}
-.team-avatar.male:before{background:#7965a7}
-.team-avatar.male:after{background:#7965a7}
-.team-avatar.female{background:linear-gradient(145deg,#fff0f5,#f4e4ef)}
-.team-avatar.female:before{top:20px;width:31px;height:31px;background:#9c6686;box-shadow:0 -7px 0 6px #6f4c69}
-.team-avatar.female:after{width:66px;height:48px;background:#9c6686;border-radius:32px 32px 13px 13px}
-.team-card h3{font-size:21px;line-height:1.25;color:#1b1923;margin:0 0 8px;font-weight:700}
-.team-role{font-size:13px;line-height:1.55;color:#777281;margin:0 0 16px}
-.team-tags{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;color:#6f50a7;font-size:12px;font-weight:700;letter-spacing:.015em}
-.team-tags i{font-style:normal;color:#c3b7d8}
-.team-card-link{margin-top:18px;font-size:12px;font-weight:700;color:#6f50a7}
-@media(max-width:760px){.team-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto;gap:16px}.team-card{padding:28px 20px 26px}.team-heading{margin-bottom:34px}}
-@media(min-width:761px) and (max-width:1050px){.team-grid{gap:14px}.team-card{padding:28px 14px}.team-role{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.team-card{transition:none}}
+/* Shared visual system */
+:root { --color-ink: #171923; --color-muted: #666b78; --color-accent: #6847d7; --color-accent-hover: #5636bf; --color-paper: #f7f6f2; --color-surface: #fff; --color-line: #e8e6e0; --radius-card: 16px; --shadow-card: 0 16px 38px rgba(27, 24, 40, .08); }
 
-/* NexoraLabs team cards — refreshed responsive styling */
-.team-section{position:relative!important;padding:clamp(64px,8vw,112px) clamp(18px,5vw,72px)!important;background:linear-gradient(180deg,#fff 0%,#f8fafc 100%)!important;overflow:hidden}
-.team-container{width:min(1180px,100%)!important;margin:0 auto!important}
-.team-heading{text-align:center!important;max-width:680px!important;margin:0 auto 46px!important}
-.team-eyebrow{display:inline-block!important;color:#e87524!important;font-size:11px!important;font-weight:800!important;letter-spacing:.16em!important;margin-bottom:12px!important}
-.team-heading h2{font-size:clamp(30px,4vw,48px)!important;line-height:1.12!important;color:#172033!important;margin:0 0 14px!important}
-.team-heading h2 span{color:#2563eb!important}
-.team-heading p{color:#64748b!important;font-size:15px!important;line-height:1.7!important;margin:0!important}
-.team-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;align-items:stretch!important}
-.team-card{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;min-width:0!important;min-height:260px!important;padding:32px 22px!important;border:2px solid #dbeafe!important;border-radius:22px!important;background:#fff!important;box-shadow:0 12px 34px rgba(15,23,42,.06)!important;color:#172033!important;text-decoration:none!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
-.team-card:nth-child(1){border-color:#f59e0b!important;background:linear-gradient(160deg,#fffaf0,#fff 72%)!important}
-.team-card:nth-child(2){border-color:#3b82f6!important;background:linear-gradient(160deg,#eff6ff,#fff 72%)!important}
-.team-card:nth-child(3){border-color:#ec4899!important;background:linear-gradient(160deg,#fdf2f8,#fff 72%)!important}
-a.team-card:hover{transform:translateY(-7px)!important;box-shadow:0 20px 42px rgba(15,23,42,.12)!important}
-.team-card:nth-child(1):hover{border-color:#ea580c!important}
-.team-card:nth-child(2):hover{border-color:#1d4ed8!important}
-.team-card:nth-child(3):hover{border-color:#db2777!important}
-.team-avatar{position:relative!important;display:grid!important;place-items:center!important;flex:0 0 auto!important;width:104px!important;height:104px!important;border-radius:50%!important;margin:0 auto 20px!important;overflow:hidden!important;border:3px solid currentColor!important;box-shadow:0 5px 16px rgba(15,23,42,.10)!important}
-.team-card:nth-child(1) .team-avatar{color:#ea580c!important;background:linear-gradient(145deg,#ffedd5,#fed7aa)!important}
-.team-card:nth-child(2) .team-avatar{color:#2563eb!important;background:linear-gradient(145deg,#dbeafe,#bfdbfe)!important}
-.team-card:nth-child(3) .team-avatar{color:#db2777!important;background:linear-gradient(145deg,#fce7f3,#fbcfe8)!important}
-.team-avatar:before{content:""!important;position:absolute!important;top:20px!important;width:30px!important;height:30px!important;border-radius:50%!important;background:currentColor!important;box-shadow:none!important}
-.team-avatar:after{content:""!important;position:absolute!important;bottom:-7px!important;width:66px!important;height:50px!important;border-radius:36px 36px 14px 14px!important;background:currentColor!important}
-.team-avatar.female:before{top:19px!important;width:31px!important;height:31px!important;box-shadow:0 -7px 0 6px currentColor!important}
-.team-card h3{font-size:21px!important;line-height:1.25!important;font-weight:800!important;margin:0 0 9px!important}
-.team-card:nth-child(1) h3{color:#c2410c!important}
-.team-card:nth-child(2) h3{color:#1d4ed8!important}
-.team-card:nth-child(3) h3{color:#be185d!important}
-.team-role{font-size:13px!important;line-height:1.5!important;font-weight:650!important;color:#475569!important;margin:0 0 14px!important}
-.team-tags{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex-wrap:wrap!important;color:#c2410c!important;font-size:12px!important;font-weight:800!important;letter-spacing:.02em!important}
-.team-tags i{font-style:normal!important;color:#f59e0b!important}
-.team-card:focus-visible{outline:3px solid #2563eb!important;outline-offset:4px!important}
-@media(max-width:760px){.team-section{padding:58px 18px!important}.team-grid{grid-template-columns:minmax(0,1fr)!important;max-width:440px!important;margin:0 auto!important;gap:16px!important}.team-card{min-height:230px!important;padding:28px 20px!important}.team-heading{margin-bottom:32px!important}}
-@media(min-width:761px) and (max-width:1050px){.team-grid{gap:14px!important}.team-card{padding:26px 14px!important}.team-role{font-size:12px!important}}
-@media(min-width:1400px){.team-container{max-width:1240px!important}.team-grid{gap:28px!important}.team-card{padding:38px 28px!important}}
-@media(prefers-reduced-motion:reduce){.team-card{transition:none!important}}
+/* Team section */
+.team-section { position: relative; overflow: hidden; padding: clamp(72px, 8vw, 112px) clamp(20px, 5vw, 72px); background: var(--color-surface); }
+.team-container { width: min(1120px, 100%); margin: 0 auto; }
+.team-heading { max-width: 660px; margin: 0 auto 44px; text-align: center; }
+.team-eyebrow { display: inline-block; margin-bottom: 14px; color: var(--color-accent); font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+.team-heading h2 { margin: 0 0 14px; color: var(--color-ink); font-size: clamp(36px, 4vw, 54px); line-height: 1.08; letter-spacing: -.05em; }
+.team-heading h2 span { color: var(--color-accent); }
+.team-heading p { margin: 0; color: var(--color-muted); font-size: 16px; line-height: 1.7; }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.team-card { display: flex; min-width: 0; flex-direction: column; align-items: center; padding: 28px 20px 30px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-ink); text-align: center; transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
+.team-card:hover { transform: translateY(-4px); border-color: rgba(104, 71, 215, .28); box-shadow: var(--shadow-card); }
+.team-avatar-wrap { display: block; width: 96px; height: 96px; flex: 0 0 auto; margin: 0 auto 18px; overflow: hidden; border: 3px solid #fff; border-radius: 50%; background: #f0edfa; box-shadow: 0 0 0 1px var(--color-line), 0 8px 20px rgba(27, 24, 40, .08); }
+.team-avatar-svg { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.team-card:hover .team-avatar-svg { transform: scale(1.045); }
+.team-card h3 { margin: 0; color: var(--color-ink); font-size: 18px; font-weight: 700; line-height: 1.35; }
 
-
-/* Team portrait cards: real online portrait images and shared hover motion */
-.team-section{padding:clamp(64px,8vw,112px) clamp(18px,5vw,72px)!important;background:linear-gradient(180deg,#fff 0%,#f8fafc 100%)!important}
-.team-container{width:min(1180px,100%)!important;margin:0 auto!important}
-.team-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;align-items:stretch!important}
-.team-card{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;min-width:0!important;min-height:285px!important;padding:30px 22px!important;border:2px solid #dbeafe!important;border-radius:22px!important;background:#fff!important;box-shadow:0 12px 34px rgba(15,23,42,.06)!important;color:#172033!important;text-decoration:none!important;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important}
-.team-card-haider{border-color:#f59e0b!important;background:linear-gradient(160deg,#fff7ed,#fff 75%)!important}
-.team-card-taha{border-color:#3b82f6!important;background:linear-gradient(160deg,#eff6ff,#fff 75%)!important}
-.team-card-tahreem{border-color:#ec4899!important;background:linear-gradient(160deg,#fdf2f8,#fff 75%)!important}
-.team-card:hover{transform:translateY(-8px)!important;box-shadow:0 22px 46px rgba(15,23,42,.14)!important}
-.team-card-haider:hover{border-color:#ea580c!important}
-.team-card-taha:hover{border-color:#1d4ed8!important}
-.team-card-tahreem:hover{border-color:#db2777!important}
-.team-avatar-link,.team-avatar-wrap{display:block!important;width:108px!important;height:108px!important;flex:0 0 auto!important;margin:0 auto 20px!important;border-radius:50%!important;overflow:hidden!important;border:4px solid #fff!important;box-shadow:0 0 0 3px currentColor,0 7px 18px rgba(15,23,42,.14)!important;transition:transform .25s ease,box-shadow .25s ease!important}
-.team-card-haider .team-avatar-link{color:#ea580c!important}
-.team-card-taha .team-avatar-wrap{color:#2563eb!important}
-.team-card-tahreem .team-avatar-wrap{color:#db2777!important}
-.team-avatar-link:hover,.team-card:hover .team-avatar-wrap{transform:scale(1.06)!important}
-.team-avatar-image{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 35%!important}
-.team-avatar-link:focus-visible{outline:3px solid #2563eb!important;outline-offset:5px!important}
-.team-card h3{font-size:21px!important;line-height:1.25!important;font-weight:800!important;margin:0 0 9px!important}
-.team-card-haider h3{color:#c2410c!important}
-.team-card-taha h3{color:#1d4ed8!important}
-.team-card-tahreem h3{color:#be185d!important}
-.team-card .team-role{font-size:13px!important;line-height:1.5!important;font-weight:650!important;color:#475569!important;margin:0 0 14px!important}
-.team-card .team-tags{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex-wrap:wrap!important;font-size:12px!important;font-weight:800!important;letter-spacing:.02em!important}
-.team-card-haider .team-tags{color:#c2410c!important}
-.team-card-taha .team-tags{color:#1d4ed8!important}
-.team-card-tahreem .team-tags{color:#be185d!important}
-.team-card .team-tags i{font-style:normal!important;opacity:.55!important}
-@media(max-width:760px){.team-grid{grid-template-columns:minmax(0,1fr)!important;max-width:440px!important;margin:0 auto!important;gap:16px!important}.team-card{min-height:255px!important;padding:28px 20px!important}.team-heading{margin-bottom:32px!important}}
-@media(min-width:761px) and (max-width:1050px){.team-grid{gap:14px!important}.team-card{padding:26px 14px!important}.team-card .team-role{font-size:12px!important}}
-@media(min-width:1400px){.team-container{max-width:1240px!important}.team-grid{gap:28px!important}.team-card{padding:36px 28px!important}}
-@media(prefers-reduced-motion:reduce){.team-card,.team-avatar-link,.team-avatar-wrap{transition:none!important}}
-
-/* SVG cartoon avatars */
-.team-avatar-svg{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
-.team-avatar-link,.team-avatar-wrap{width:108px!important;height:108px!important;border-radius:50%!important;overflow:hidden!important;background:transparent!important}
-.team-avatar-link{display:block!important;flex:0 0 auto!important;margin:0 auto 20px!important}
-.team-avatar-wrap{display:block!important;flex:0 0 auto!important;margin:0 auto 20px!important}
-.team-avatar-link:hover,.team-card:hover .team-avatar-wrap{transform:scale(1.06)!important}
-
-
-/* External cartoon SVG avatar illustrations */
-.team-avatar-svg{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;background:transparent!important}
-.team-avatar-link,.team-avatar-wrap{overflow:hidden!important;border-radius:50%!important}
-.team-avatar-link img,.team-avatar-wrap img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important}
-
-
-/* Minimal team cards: no outline, no taglines, compact profile layout */
-.team-section{padding:clamp(48px,6vw,76px) 20px!important}
-.team-heading{margin-bottom:28px!important}
-.team-grid{gap:18px!important}
-.team-card{min-height:0!important;height:auto!important;padding:20px 16px 18px!important;border:0!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(15,23,42,.055)!important;gap:0!important}
-.team-card-haider,.team-card-taha,.team-card-tahreem{border:0!important;background:#fff!important}
-.team-card:hover,.team-card-haider:hover,.team-card-taha:hover,.team-card-tahreem:hover{border:0!important;transform:translateY(-5px)!important;box-shadow:0 16px 32px rgba(15,23,42,.10)!important}
-.team-avatar-link,.team-avatar-wrap{width:76px!important;height:76px!important;margin:0 auto 12px!important;border:0!important;box-shadow:none!important}
-.team-card h3{font-size:17px!important;font-weight:750!important;line-height:1.3!important;margin:0 0 3px!important}
-.team-card-haider h3{color:#c2410c!important}
-.team-card-taha h3{color:#1d4ed8!important}
-.team-card-tahreem h3{color:#be185d!important}
-.team-card .team-role{font-size:12px!important;font-weight:400!important;line-height:1.4!important;color:#7b8493!important;margin:0!important}
-@media(max-width:760px){.team-section{padding:44px 18px!important}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:520px!important;gap:12px!important}.team-card{padding:18px 12px 16px!important}.team-avatar-link,.team-avatar-wrap{width:68px!important;height:68px!important}}
-@media(max-width:380px){.team-grid{grid-template-columns:1fr!important;max-width:300px!important}}
-@media(prefers-reduced-motion:reduce){.team-card{transition:none!important}}
-
-
-/* Clean team presentation: avatar, name, handle, secondary role only */
-.team-section{background:transparent!important}
-.team-grid{gap:30px!important}
-.team-card,.team-card-haider,.team-card-taha,.team-card-tahreem{
-  min-height:0!important;height:auto!important;padding:8px 10px 12px!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;outline:0!important;
+html { scroll-padding-top: 82px; }
+body { color: var(--color-ink); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+.header-container { min-height: 74px; padding: 12px clamp(20px, 5vw, 72px); border-bottom-color: rgba(23, 25, 35, .08); background: rgba(255, 255, 255, .94); backdrop-filter: blur(14px); }
+.header.scrolled .header-container { border-bottom-color: rgba(23, 25, 35, .08); box-shadow: 0 8px 24px rgba(23, 25, 35, .05); }
+.logo { padding-left: 0; }
+.logo-main { color: var(--color-ink); }
+.logo-accent { background: none; animation: none; color: var(--color-accent); -webkit-text-fill-color: var(--color-accent); }
+.footer-logo-accent { animation: none; }
+.nav-link { color: #686d79; }
+.nav-link:hover, .desktop-nav .nav-link.active, .desktop-nav .nav-link[aria-current="page"] { color: var(--color-ink) !important; }
+.header-cta, .mobile-cta, .hero-primary, .ceo-primary, .contact-submit { background: var(--color-accent); }
+.header-cta:hover, .mobile-cta:hover, .hero-primary:hover, .ceo-primary:hover, .contact-submit:hover { background: var(--color-accent-hover); }
+.hero { min-height: 0; padding: clamp(128px, 14vw, 176px) clamp(22px, 6vw, 88px) clamp(76px, 9vw, 112px); background: var(--color-paper); }
+.hero::before { top: -300px; left: auto; right: -120px; width: 640px; height: 640px; background: radial-gradient(circle, rgba(104, 71, 215, .09), transparent 68%); filter: none; }
+.hero::after, .hero-container::before { display: none; }
+.hero-container { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); align-items: center; gap: clamp(36px, 6vw, 88px); max-width: 1280px; }
+.hero-content { max-width: 660px; align-items: flex-start; text-align: left; }
+.hero-eyebrow { margin-bottom: 24px; color: #5e6370; font-size: 10px; letter-spacing: .13em; }
+.hero-eyebrow::before { background: var(--color-accent); }
+.hero-content h1 { max-width: 680px; color: var(--color-ink); font-size: clamp(46px, 5.7vw, 78px); line-height: 1.02; letter-spacing: -.065em; }
+.hero-content h1 span { display: block; background: none; color: var(--color-accent); -webkit-text-fill-color: var(--color-accent); }
+.hero-content p { max-width: 540px; margin-top: 22px; color: var(--color-muted); font-size: 16px; line-height: 1.75; }
+.hero-actions { justify-content: flex-start; gap: 14px; margin-top: 30px; }
+.hero-primary, .hero-secondary { min-height: 50px; padding: 0 20px; border-radius: 9px; }
+.hero-primary { box-shadow: 0 8px 20px rgba(104, 71, 215, .17); }
+.hero-secondary { border-color: #dedbd4; background: rgba(255, 255, 255, .72); }
+.hero-secondary:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.hero-visual { position: relative; display: grid; width: 100%; height: auto; max-width: 620px; min-height: 470px; place-items: center; margin: 0 auto; }
+.hero-visual::before { position: absolute; inset: 12% 5%; z-index: 0; border-radius: 50%; background: radial-gradient(ellipse, rgba(104, 71, 215, .12), transparent 70%); content: ""; }
+.hero-studio-card { position: relative; z-index: 1; width: min(100%, 570px); overflow: hidden; border: 1px solid rgba(23, 25, 35, .09); border-radius: 20px; background: var(--color-surface); box-shadow: 0 28px 70px rgba(34, 30, 48, .12); animation: heroArrive .7s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-studio-header, .hero-studio-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 22px; }
+.hero-studio-header { border-bottom: 1px solid var(--color-line); }
+.hero-studio-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--color-ink); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.hero-studio-brand img { width: 24px; height: 24px; object-fit: contain; }
+.hero-studio-index, .hero-studio-eyebrow { color: #858997; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.hero-studio-content { padding: clamp(26px, 4vw, 42px); background: #fbfaf8; }
+.hero-studio-eyebrow { color: var(--color-accent); }
+.hero-studio-content h2 { margin: 14px 0 10px; color: var(--color-ink); font-size: clamp(30px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -.055em; }
+.hero-studio-content > p { margin: 0; color: var(--color-muted); font-size: 13px; line-height: 1.6; }
+.hero-studio-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+.hero-studio-step { min-width: 0; padding: 14px 12px; border: 1px solid var(--color-line); border-radius: 10px; background: var(--color-surface); }
+.hero-studio-step > span { color: var(--color-accent); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+.hero-studio-step strong, .hero-studio-step small { display: block; }
+.hero-studio-step strong { margin-top: 10px; color: var(--color-ink); font-size: 12px; }
+.hero-studio-step small { margin-top: 5px; color: var(--color-muted); font-size: 10px; line-height: 1.4; }
+.hero-studio-footer { justify-content: flex-start; flex-wrap: wrap; border-top: 1px solid var(--color-line); color: #666b78; font-size: 8px; font-weight: 700; letter-spacing: .08em; }
+@keyframes heroArrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.about, .ceo-section, .team-section, .location-section { background: var(--color-surface); }
+.services, .contact { background: var(--color-paper); }
+.hero-content h1 span, .about-content h2 span, .services-header h2 span, .ceo-copy h2 span, .contact-intro h2 span, .location-copy h2 em { background: none; color: var(--color-accent); -webkit-text-fill-color: var(--color-accent); }
+.services-eyebrow, .panel-label, .service-panel-header h3 span, .contact-eyebrow, .about-eyebrow, .location-eyebrow > span { color: var(--color-accent); }
+.services-eyebrow span, .service-tab::after { background: var(--color-accent); }
+.service-tab.active .tab-number, .service-cta, .location-map-link span { color: var(--color-accent); }
+.about-link { color: #fff; background: var(--color-accent); }
+.about-link:hover { color: #fff; background: var(--color-accent-hover); transform: none; }
+.header-cta, .mobile-cta, .hero-primary, .hero-secondary, .about-link, .ceo-primary, .contact-submit, .footer-email-form button {
+    transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
 }
-.team-card:hover,.team-card-haider:hover,.team-card-taha:hover,.team-card-tahreem:hover{
-  border:0!important;background:transparent!important;box-shadow:none!important;
-  transform:translateY(-6px)!important;
+.header-cta:hover, .mobile-cta:hover, .hero-primary:hover, .hero-secondary:hover, .about-link:hover, .ceo-primary:hover {
+    transform: none;
 }
-.team-avatar-link,.team-avatar-wrap{
-  width:88px!important;height:88px!important;margin:0 auto 12px!important;
-  border:0!important;border-radius:50%!important;box-shadow:none!important;
-  overflow:hidden!important;background:transparent!important;
-}
-.team-avatar-svg{width:100%!important;height:100%!important;object-fit:contain!important;background:transparent!important}
-.team-card h3{font-size:18px!important;font-weight:800!important;line-height:1.25!important;margin:0 0 4px!important}
-.team-card-haider h3{color:#c2410c!important}
-.team-card-taha h3{color:#1d4ed8!important}
-.team-card-tahreem h3{color:#be185d!important}
-.team-card .team-handle{font-size:12px!important;line-height:1.4!important;font-weight:600!important;color:#8b93a1!important;margin:0 0 3px!important}
-.team-card .team-role{font-size:12px!important;line-height:1.4!important;font-weight:400!important;color:#98a1af!important;margin:0!important}
-@media(max-width:760px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.team-card{padding:6px 3px 10px!important}.team-avatar-link,.team-avatar-wrap{width:68px!important;height:68px!important}.team-card h3{font-size:15px!important}.team-card .team-handle,.team-card .team-role{font-size:11px!important}}
-@media(max-width:380px){.team-grid{grid-template-columns:1fr!important;max-width:240px!important}}
-@media(prefers-reduced-motion:reduce){.team-card{transition:none!important}}
-
-
-/* FINAL OVERRIDE: transparent profile layout and visible SVG illustrations */
-html body .team-section .team-grid .team-card,
-html body .team-section .team-grid .team-card:nth-child(1),
-html body .team-section .team-grid .team-card:nth-child(2),
-html body .team-section .team-grid .team-card:nth-child(3),
-html body .team-section .team-grid .team-card.team-card-haider,
-html body .team-section .team-grid .team-card.team-card-taha,
-html body .team-section .team-grid .team-card.team-card-tahreem{
-  background:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  box-shadow:none!important;
-  outline:0!important;
-  border-radius:0!important;
-}
-html body .team-section .team-grid .team-card:hover{
-  background:transparent!important;background-image:none!important;
-  border:0!important;box-shadow:none!important;transform:translateY(-6px)!important;
-}
-html body .team-section .team-avatar-link,
-html body .team-section .team-avatar-wrap{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;
-  margin:0 auto 12px!important;padding:0!important;overflow:hidden!important;
-  background:transparent!important;background-image:none!important;border:0!important;
-  border-radius:0!important;box-shadow:none!important;
-}
-html body .team-section img.team-avatar-svg{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  width:88px!important;height:88px!important;max-width:88px!important;max-height:88px!important;
-  object-fit:contain!important;background:transparent!important;
-}
-@media(max-width:760px){
- html body .team-section .team-avatar-link,html body .team-section .team-avatar-wrap,
- html body .team-section img.team-avatar-svg{width:72px!important;height:72px!important;min-width:72px!important;min-height:72px!important;max-width:72px!important;max-height:72px!important}
+.header-cta span, .mobile-cta span, .hero-primary span, .hero-secondary span, .about-link span, .ceo-primary span {
+    transition: none;
 }
 
-
-/* Compact team profiles using repository avatar assets */
-html body .team-section .team-grid{gap:20px!important}
-html body .team-section .team-grid .team-card,
-html body .team-section .team-grid .team-card:nth-child(n){
-  width:100%!important;max-width:220px!important;min-height:0!important;height:auto!important;
-  padding:8px 6px!important;margin:0 auto!important;
-  background:transparent!important;background-image:none!important;
-  border:0!important;border-radius:0!important;box-shadow:none!important;
-}
-html body .team-section .team-grid .team-card:hover{
-  background:transparent!important;background-image:none!important;border:0!important;
-  box-shadow:none!important;transform:translateY(-4px)!important;
-}
-html body .team-section .team-avatar-link,
-html body .team-section .team-avatar-wrap{
-  display:block!important;width:64px!important;height:64px!important;
-  min-width:64px!important;min-height:64px!important;margin:0 auto 9px!important;
-  padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;
-  background:transparent!important;background-image:none!important;box-shadow:none!important;
-}
-html body .team-section img.team-avatar-svg{
-  display:block!important;width:64px!important;height:64px!important;
-  max-width:64px!important;max-height:64px!important;object-fit:contain!important;
-  background:transparent!important;
-}
-html body .team-section .team-card h3{font-size:16px!important;margin:0 0 3px!important}
-html body .team-section .team-card .team-handle{font-size:11px!important;margin:0 0 2px!important}
-html body .team-section .team-card .team-role{font-size:11px!important;margin:0!important}
-@media(max-width:760px){
- html body .team-section .team-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
- html body .team-section .team-grid .team-card{max-width:none!important;padding:6px 2px!important}
- html body .team-section .team-avatar-link,html body .team-section .team-avatar-wrap,
- html body .team-section img.team-avatar-svg{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;max-width:56px!important;max-height:56px!important}
- html body .team-section .team-card h3{font-size:14px!important}
-}
-@media(max-width:360px){html body .team-section .team-grid{grid-template-columns:1fr!important}}
-
-
-/* Final compact centered team row: 32px avatars */
-html body .team-section .team-container{width:100%!important;margin-left:auto!important;margin-right:auto!important}
-html body .team-section .team-grid{
-  display:flex!important;justify-content:center!important;align-items:flex-start!important;
-  gap:12px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;
-}
-html body .team-section .team-grid .team-card,
-html body .team-section .team-grid .team-card:nth-child(n){
-  flex:0 1 150px!important;width:150px!important;max-width:150px!important;
-  margin:0!important;padding:6px 4px!important;text-align:center!important;
-}
-html body .team-section .team-avatar-link,
-html body .team-section .team-avatar-wrap,
-html body .team-section img.team-avatar-svg{
-  width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
-  max-width:32px!important;max-height:32px!important;
-}
-html body .team-section .team-avatar-link,
-html body .team-section .team-avatar-wrap{margin:0 auto 8px!important}
-@media(max-width:520px){
- html body .team-section .team-grid{gap:8px!important}
- html body .team-section .team-grid .team-card,
- html body .team-section .team-grid .team-card:nth-child(n){flex:0 1 31%!important;width:31%!important;max-width:31%!important}
- html body .team-section .team-card h3{font-size:13px!important}
- html body .team-section .team-card .team-handle,
- html body .team-section .team-card .team-role{font-size:10px!important}
+.about-visual {
+    display: flex;
+    width: 100%;
+    height: auto;
+    min-height: 470px;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(24px, 3.5vw, 36px);
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 90% 8%, rgba(104, 71, 215, .09), transparent 30%),
+        var(--color-paper);
+    box-shadow: 0 20px 48px rgba(27, 24, 40, .055);
 }
 
-
-/* Tight centered employee group — override previous wide card sizing */
-html body .team-section .team-grid{
-  display:grid!important;
-  grid-template-columns:repeat(3,max-content)!important;
-  justify-content:center!important;
-  justify-items:center!important;
-  align-items:start!important;
-  column-gap:10px!important;
-  row-gap:8px!important;
-  width:max-content!important;
-  max-width:100%!important;
-  margin:0 auto!important;
-}
-html body .team-section .team-grid .team-card,
-html body .team-section .team-grid .team-card:nth-child(n){
-  display:flex!important;
-  width:auto!important;
-  min-width:0!important;
-  max-width:none!important;
-  flex:none!important;
-  margin:0!important;
-  padding:4px 2px!important;
-  justify-self:center!important;
-}
-@media(max-width:520px){
- html body .team-section .team-grid{column-gap:8px!important;width:100%!important}
- html body .team-section .team-grid .team-card,
- html body .team-section .team-grid .team-card:nth-child(n){width:auto!important;max-width:100%!important}
+.about-visual-topline,
+.about-visual-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #777b86;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
 }
 
-
-/* Definitive final team sizing and centering override */
-html body .team-section .team-container .team-grid{
-  display:grid!important;
-  grid-template-columns:repeat(3, minmax(0, 92px))!important;
-  justify-content:center!important;
-  justify-items:center!important;
-  align-items:start!important;
-  gap:4px!important;
-  width:fit-content!important;
-  max-width:100%!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
-html body .team-section .team-container .team-grid .team-card{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  width:92px!important;
-  max-width:92px!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:4px 0!important;
-  background:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-html body .team-section .team-container .team-grid .team-card .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap,
-html body .team-section .team-container .team-grid .team-card img.team-avatar-svg{
-  display:block!important;
-  width:32px!important;
-  height:32px!important;
-  min-width:32px!important;
-  min-height:32px!important;
-  max-width:32px!important;
-  max-height:32px!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
-@media(max-width:380px){
- html body .team-section .team-container .team-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;gap:2px!important}
- html body .team-section .team-container .team-grid .team-card{width:100%!important;max-width:100%!important}
+.about-visual-core {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 8px 0;
 }
 
-
-/* Latest team layout: 32px avatars with an exact 20px gap */
-html body .team-section .team-container .team-grid{
-  display:grid!important;
-  grid-template-columns:repeat(3,max-content)!important;
-  justify-content:center!important;
-  justify-items:center!important;
-  align-items:start!important;
-  column-gap:20px!important;
-  row-gap:12px!important;
-  width:max-content!important;
-  max-width:100%!important;
-  margin:0 auto!important;
-}
-html body .team-section .team-container .team-grid .team-card{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  width:auto!important;
-  min-width:0!important;
-  max-width:none!important;
-  margin:0!important;
-  padding:4px 0!important;
-  background:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-html body .team-section .team-container .team-grid .team-card .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap,
-html body .team-section .team-container .team-grid .team-card img.team-avatar-svg{
-  display:block!important;
-  width:32px!important;
-  height:32px!important;
-  min-width:32px!important;
-  min-height:32px!important;
-  max-width:32px!important;
-  max-height:32px!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
-@media(max-width:420px){
-  html body .team-section .team-container .team-grid{
-    column-gap:20px!important;
-    width:100%!important;
-    grid-template-columns:repeat(3,minmax(0,max-content))!important;
-  }
+.about-visual-mark {
+    display: grid;
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    place-items: center;
+    border-radius: 18px;
+    background: var(--color-accent);
+    box-shadow: 0 12px 24px rgba(104, 71, 215, .19);
+    color: #fff;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.08em;
+    transform: rotate(-5deg);
 }
 
-
-/* Team profiles: larger 80px portraits, compact text, and clear spacing */
-html body .team-section .team-container .team-grid{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(80px,max-content))!important;
-  justify-content:center!important;
-  justify-items:center!important;
-  align-items:start!important;
-  column-gap:28px!important;
-  row-gap:16px!important;
-  width:max-content!important;
-  max-width:100%!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
-html body .team-section .team-container .team-grid .team-card{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  box-sizing:border-box!important;
-  width:max-content!important;
-  min-width:80px!important;
-  max-width:120px!important;
-  margin:0!important;
-  padding:4px 0!important;
-  gap:3px!important;
-  text-align:center!important;
-  background:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-html body .team-section .team-container .team-grid .team-card .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap,html body .team-section .team-container .team-grid .team-card img.team-avatar-svg{
-  display:block!important;
-  box-sizing:border-box!important;
-  width:80px!important;
-  height:80px!important;
-  min-width:80px!important;
-  min-height:80px!important;
-  max-width:80px!important;
-  max-height:80px!important;
-  margin:0 auto 5px!important;
-  object-fit:cover!important;
-  border-radius:50%!important;
-  overflow:hidden!important;
-}
-html body .team-section .team-container .team-grid .team-card h3{
-  margin:2px 0 0!important;
-  font-size:13px!important;
-  line-height:1.25!important;
-  font-weight:700!important;
-  white-space:nowrap!important;
-}
-html body .team-section .team-container .team-grid .team-card .team-handle{
-  margin:0!important;
-  font-size:10px!important;
-  line-height:1.3!important;
-  white-space:nowrap!important;
-}
-html body .team-section .team-container .team-grid .team-card .team-role{
-  margin:0!important;
-  font-size:11px!important;
-  line-height:1.3!important;
-  font-weight:400!important;
-}
-@media(max-width:420px){
-  html body .team-section .team-container .team-grid{
-    grid-template-columns:repeat(3,minmax(80px,1fr))!important;
-    column-gap:25px!important;
-    width:100%!important;
-  }
-  html body .team-section .team-container .team-grid .team-card{
-    min-width:80px!important;
-    max-width:100%!important;
-  }
+.about-visual-overline {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-accent);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
 }
 
-/* Requested team card dimensions: 100x100px, 40px spacing */
-html body .team-section .team-container .team-grid{
-  display:grid!important;grid-template-columns:repeat(3,100px)!important;
-  justify-content:center!important;justify-items:center!important;align-items:start!important;
-  column-gap:40px!important;row-gap:20px!important;width:max-content!important;
-  max-width:100%!important;margin:0 auto!important;
-}
-html body .team-section .team-container .team-grid .team-card{
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:flex-start!important;box-sizing:border-box!important;width:100px!important;
-  min-width:100px!important;max-width:100px!important;min-height:100px!important;
-  margin:0!important;padding:0!important;gap:3px!important;text-align:center!important;
-}
-html body .team-section .team-container .team-grid .team-card .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap,
-html body .team-section .team-container .team-grid .team-card img.team-avatar-svg{
-  display:block!important;box-sizing:border-box!important;width:100px!important;height:100px!important;
-  min-width:100px!important;min-height:100px!important;max-width:100px!important;max-height:100px!important;
-  margin:0 auto 5px!important;object-fit:cover!important;border-radius:50%!important;overflow:hidden!important;
-}
-html body .team-section .team-container .team-grid .team-card h3{
-  font-size:13px!important;line-height:1.2!important;margin:2px 0 0!important;white-space:nowrap!important;
-}
-html body .team-section .team-container .team-grid .team-card .team-handle{
-  font-size:10px!important;line-height:1.25!important;margin:0!important;white-space:nowrap!important;
-}
-html body .team-section .team-container .team-grid .team-card .team-role{
-  font-size:10px!important;line-height:1.25!important;margin:0!important;
-}
-@media(max-width:520px){
- html body .team-section .team-container .team-grid{
-  grid-template-columns:repeat(3,minmax(0,100px))!important;column-gap:40px!important;
-  width:max-content!important;max-width:100%!important;
- }
-}
-@media(max-width:420px){
- html body .team-section .team-container .team-grid{
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  column-gap:clamp(12px,5vw,40px)!important;width:100%!important;
- }
- html body .team-section .team-container .team-grid .team-card{width:100%!important;min-width:0!important;max-width:100%!important}
- html body .team-section .team-container .team-grid .team-card .team-avatar-link,
- html body .team-section .team-container .team-grid .team-card .team-avatar-wrap,
- html body .team-section .team-container .team-grid .team-card img.team-avatar-svg{
-  width:min(100px,22vw)!important;height:min(100px,22vw)!important;
-  min-width:min(100px,22vw)!important;min-height:min(100px,22vw)!important;
-  max-width:min(100px,22vw)!important;max-height:min(100px,22vw)!important;
- }
+.about-visual-core strong {
+    display: block;
+    color: var(--color-ink);
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.08;
+    letter-spacing: -.05em;
 }
 
-
-
-
-
-
-
-
-/* Team layout: three independent centered cards, each with a separate avatar */
-html body .team-section .team-container .team-grid{
-  display:grid!important;
-  grid-template-columns:repeat(3,250px)!important;
-  justify-content:center!important;
-  justify-items:center!important;
-  align-items:start!important;
-  column-gap:40px!important;
-  row-gap:24px!important;
-  width:100%!important;
-  max-width:100%!important;
-  margin:0 auto!important;
-}
-html body .team-section .team-container .team-grid .team-card{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  text-align:center!important;
-  width:250px!important;
-  min-width:250px!important;
-  max-width:250px!important;
-  height:auto!important;
-  min-height:0!important;
-  padding:0!important;
-  margin:0!important;
-  gap:7px!important;
-  background:transparent!important;
-}
-/* Each member has a distinct circular badge-color backdrop, only behind the image */
-html body .team-section .team-container .team-grid .team-card .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:0 0 170px!important;
-  width:170px!important;
-  height:170px!important;
-  min-width:170px!important;
-  min-height:170px!important;
-  max-width:170px!important;
-  max-height:170px!important;
-  padding:0!important;
-  margin:0 auto 8px!important;
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-  border-radius:50%!important;
-  overflow:hidden!important;
-}
-html body .team-section .team-container .team-grid .team-card-haider .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card-haider .team-avatar-wrap{background:#fff0df!important}
-html body .team-section .team-container .team-grid .team-card-taha .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card-taha .team-avatar-wrap{background:#eaf2ff!important}
-html body .team-section .team-container .team-grid .team-card-tahreem .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card-tahreem .team-avatar-wrap{background:#fcecf4!important}
-/* All three image files render at exactly 150x150; never merge their wrappers */
-html body .team-section .team-container .team-grid .team-card img.team-avatar-svg{
-  display:block!important;
-  flex:0 0 150px!important;
-  width:150px!important;
-  height:150px!important;
-  min-width:150px!important;
-  min-height:150px!important;
-  max-width:150px!important;
-  max-height:150px!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-  border-radius:50%!important;
-  object-fit:cover!important;
-}
-/* Text stays outside the circle and has no badge background */
-html body .team-section .team-container .team-grid .team-card h3,
-html body .team-section .team-container .team-grid .team-card .team-handle,
-html body .team-section .team-container .team-grid .team-card .team-role{
-  display:block!important;
-  width:100%!important;
-  margin:0!important;
-  padding:0!important;
-  background:transparent!important;
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-  text-align:center!important;
-}
-html body .team-section .team-container .team-grid .team-card h3{font-size:18px!important;line-height:1.2!important}
-html body .team-section .team-container .team-grid .team-card .team-handle,
-html body .team-section .team-container .team-grid .team-card .team-role{font-size:13px!important;line-height:1.35!important}
-@media(max-width:900px){
-  html body .team-section .team-container .team-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr))!important;
-    column-gap:clamp(12px,3vw,40px)!important;
-  }
-  html body .team-section .team-container .team-grid .team-card{
-    width:100%!important;min-width:0!important;max-width:250px!important;
-  }
-}
-@media(max-width:600px){
-  html body .team-section .team-container .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(max-width:420px){
-  html body .team-section .team-container .team-grid{grid-template-columns:1fr!important}
-  html body .team-section .team-container .team-grid .team-card{justify-self:center!important;width:250px!important}
+.about-pillar-list {
+    display: grid;
+    gap: 9px;
 }
 
-
-/* Team avatar and member-handle badge refinement */
-html body .team-section .team-container .team-grid .team-card .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap {
-  box-sizing: border-box !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 170px !important;
-  height: 170px !important;
-  min-width: 170px !important;
-  min-height: 170px !important;
-  margin: 0 auto 10px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50% !important;
-  overflow: hidden !important;
-}
-html body .team-section .team-container .team-grid .team-card-haider .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card-haider .team-avatar-wrap {
-  background: #fff0df !important;
-}
-html body .team-section .team-container .team-grid .team-card-taha .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card-taha .team-avatar-wrap {
-  background: #eaf2ff !important;
-}
-html body .team-section .team-container .team-grid .team-card-tahreem .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card-tahreem .team-avatar-wrap {
-  background: #fcecf4 !important;
-}
-html body .team-section .team-container .team-grid .team-card .team-avatar-link img,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap img,
-html body .team-section .team-container .team-grid .team-card img.team-avatar-svg {
-  display: block !important;
-  flex: 0 0 150px !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-}
-html body .team-section .team-container .team-grid .team-card h3,
-html body .team-section .team-container .team-grid .team-card .team-handle,
-html body .team-section .team-container .team-grid .team-card .team-role {
-  display: block !important;
-  width: 100% !important;
-  text-align: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-html body .team-section .team-container .team-grid .team-card .team-handle {
-  width: fit-content !important;
-  max-width: 100% !important;
-  margin-top: 2px !important;
-  margin-bottom: 2px !important;
-  padding: 5px 11px !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  line-height: 1.35 !important;
-}
-html body .team-section .team-container .team-grid .team-card-haider .team-handle {
-  color: #a64b12 !important;
-  background: #fff0df !important;
-}
-html body .team-section .team-container .team-grid .team-card-taha .team-handle {
-  color: #2459a6 !important;
-  background: #eaf2ff !important;
-}
-html body .team-section .team-container .team-grid .team-card-tahreem .team-handle {
-  color: #a33d70 !important;
-  background: #fcecf4 !important;
-}
-@media (max-width: 600px) {
-  html body .team-section .team-container .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 24px 14px !important;
-  }
-}
-@media (max-width: 420px) {
-  html body .team-section .team-container .team-grid {
-    grid-template-columns: 1fr !important;
-  }
+.about-pillar {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(23, 25, 35, .08);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .86);
+    transition: border-color .2s ease, box-shadow .2s ease;
 }
 
-
-/* Solid filled avatar discs: let the member photo sit inside the color, not cover it */
-html body .team-section .team-container .team-grid .team-card .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap {
-  width: 170px !important;
-  height: 170px !important;
-  min-width: 170px !important;
-  min-height: 170px !important;
-  flex: 0 0 170px !important;
-  border-radius: 50% !important;
-  overflow: hidden !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 0 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-html body .team-section .team-container .team-grid .team-card-haider .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card-haider .team-avatar-wrap {
-  background-color: #fff0df !important;
-}
-html body .team-section .team-container .team-grid .team-card-taha .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card-taha .team-avatar-wrap {
-  background-color: #eaf2ff !important;
-}
-html body .team-section .team-container .team-grid .team-card-tahreem .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card-tahreem .team-avatar-wrap {
-  background-color: #fcecf4 !important;
-}
-html body .team-section .team-container .team-grid .team-card .team-avatar-link img,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap img,
-html body .team-section .team-container .team-grid .team-card img.team-avatar-svg {
-  width: 126px !important;
-  height: 126px !important;
-  min-width: 126px !important;
-  min-height: 126px !important;
-  max-width: 126px !important;
-  max-height: 126px !important;
-  flex: 0 0 126px !important;
-  object-fit: cover !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50% !important;
-  margin: 0 !important;
+.about-pillar-number {
+    color: var(--color-accent);
+    font-size: 10px;
+    font-weight: 700;
 }
 
+.about-pillar strong,
+.about-pillar small {
+    display: block;
+}
 
-/* Keep team cards completely still; animate only each profile photo */
-html body .team-section .team-container .team-grid .team-card,
-html body .team-section .team-container .team-grid .team-card:hover,
-html body .team-section .team-container .team-grid .team-card:focus-within {
-  transform: none !important;
-  transition: box-shadow .2s ease !important;
+.about-pillar strong {
+    color: var(--color-ink);
+    font-size: 13px;
 }
-html body .team-section .team-container .team-grid .team-card:hover {
-  box-shadow: inherit !important;
+
+.about-pillar small {
+    margin-top: 3px;
+    color: var(--color-muted);
+    font-size: 11px;
 }
-html body .team-section .team-container .team-grid .team-card .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap {
-  transform: none !important;
-  transition: none !important;
+
+.about-pillar-arrow {
+    color: var(--color-accent);
+    font-size: 14px;
 }
-html body .team-section .team-container .team-grid .team-card .team-avatar-link img,
-html body .team-section .team-container .team-grid .team-card .team-avatar-wrap img,
-html body .team-section .team-container .team-grid .team-card img.team-avatar-svg {
-  transform: scale(1) !important;
-  transition: transform .28s ease !important;
-  will-change: transform;
+
+.about-visual-footer {
+    justify-content: flex-start;
+    color: #686d79;
 }
-html body .team-section .team-container .team-grid .team-card:hover .team-avatar-link img,
-html body .team-section .team-container .team-grid .team-card:hover .team-avatar-wrap img,
-html body .team-section .team-container .team-grid .team-card:hover img.team-avatar-svg {
-  transform: scale(1.09) !important;
+
+.about-visual-status {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #5b9b78;
+    box-shadow: 0 0 0 4px rgba(91, 155, 120, .12);
 }
+.service-card { border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: 0 8px 24px rgba(27, 24, 40, .035); transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+.service-card:hover { transform: translateY(-4px); border-color: rgba(104, 71, 215, .25); box-shadow: var(--shadow-card); }
+.service-icon { background: #f0edfa; color: var(--color-accent); }
+.service-card:hover .service-icon { background: var(--color-accent); color: #fff; }
+.contact::before, .contact::after { display: none; }
+.contact-form-wrapper { border: 1px solid var(--color-line); border-radius: 18px; background: var(--color-surface); box-shadow: 0 12px 32px rgba(27, 24, 40, .05); }
+.location-section { background: var(--color-surface); }
+.location-map-link { border-color: var(--color-line); }
+.footer-logo-accent { background: none; color: #b6a4ff; -webkit-text-fill-color: #b6a4ff; }
+.team-card:focus-visible, .hero-primary:focus-visible, .hero-secondary:focus-visible, .about-link:focus-visible, .header-cta:focus-visible, .mobile-cta:focus-visible { outline: 3px solid rgba(104, 71, 215, .45); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+    .hero { padding-top: 126px; }
+    .hero-container { grid-template-columns: 1fr; gap: 38px; }
+    .hero-content { max-width: 720px; align-items: center; margin: 0 auto; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { min-height: 450px; }
+    .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+    .hero { padding: 112px 18px 64px; }
+    .hero-content h1 { font-size: clamp(42px, 12vw, 58px); }
+    .hero-content p { margin-top: 18px; font-size: 15px; }
+    .hero-actions { width: 100%; flex-wrap: wrap; margin-top: 24px; }
+    .hero-visual { min-height: 390px; }
+    .hero-studio-header, .hero-studio-footer { padding-right: 16px; padding-left: 16px; }
+    .hero-studio-content { padding: 24px 18px; }
+    .hero-studio-steps { gap: 7px; margin-top: 22px; }
+    .hero-studio-step { padding: 11px 9px; }
+    .hero-studio-step small { font-size: 9px; }
+    .team-section { padding: 64px 18px; }
+    .team-heading { margin-bottom: 30px; }
+    .team-grid { gap: 12px; }
+    .team-card { padding: 22px 12px; }
+    .team-avatar-wrap { width: 78px; height: 78px; margin-bottom: 14px; }
+}
+@media (max-width: 768px) {
+    .about-visual { max-width: 600px; min-height: 0; margin: 0; }
+}
+@media (max-width: 480px) {
+    .about-visual { gap: 20px; padding: 22px 18px; border-radius: 16px; }
+    .about-visual-mark { width: 52px; height: 52px; flex-basis: 52px; border-radius: 15px; font-size: 26px; }
+    .about-visual-core { gap: 15px; }
+    .about-pillar { grid-template-columns: 28px minmax(0, 1fr) 16px; gap: 9px; padding: 11px; }
+}
+@media (max-width: 380px) {
+    .hero-studio-steps { grid-template-columns: 1fr; }
+    .hero-studio-step { display: grid; grid-template-columns: 34px 1fr; align-items: center; column-gap: 8px; }
+    .hero-studio-step strong { margin-top: 0; }
+    .hero-studio-step small { grid-column: 2; margin-top: 2px; }
+    .team-grid { grid-template-columns: 1fr; max-width: 300px; }
+}
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html body .team-section .team-container .team-grid .team-card .team-avatar-link img,
-  html body .team-section .team-container .team-grid .team-card .team-avatar-wrap img,
-  html body .team-section .team-container .team-grid .team-card img.team-avatar-svg {
-    transition: none !important;
-  }
-}
-
-
-/* Abdul Rehman team card — distinct teal identity */
-html body .team-section .team-container .team-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-}
-html body .team-section .team-container .team-grid .team-card-abdul-rehman {
-  border-color: #0f9d8a !important;
-  background: linear-gradient(160deg, #e8fbf7 0%, #ffffff 72%) !important;
-}
-html body .team-section .team-container .team-grid .team-card-abdul-rehman .team-avatar-wrap {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  color: #087f70 !important;
-  background: #d5f5ee !important;
-  border: 3px solid #0f9d8a !important;
-  border-radius: 50% !important;
-  font-size: 38px !important;
-  font-weight: 800 !important;
-  letter-spacing: -2px !important;
-}
-html body .team-section .team-container .team-grid .team-card-abdul-rehman .team-handle {
-  color: #087f70 !important;
-  background: #d5f5ee !important;
-}
-html body .team-section .team-container .team-grid .team-card-abdul-rehman .team-role {
-  color: #087f70 !important;
-}
-@media (max-width: 760px) {
-  html body .team-section .team-container .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-}
-@media (max-width: 420px) {
-  html body .team-section .team-container .team-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-
-/* Abdul Rehman — match the existing team-card layout, with a green identity */
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  text-align: center !important;
-  min-width: 0 !important;
-  min-height: 260px !important;
-  padding: 32px 22px !important;
-  border: 2px solid #16a34a !important;
-  border-radius: 22px !important;
-  background: linear-gradient(160deg, #f0fdf4 0%, #ffffff 72%) !important;
-  box-shadow: 0 12px 34px rgba(15, 23, 42, .06) !important;
-  color: #172033 !important;
-}
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman .team-avatar-wrap {
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  flex: 0 0 170px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin: 0 auto 20px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: #dcfce7 !important;
-  color: #15803d !important;
-  font-size: 56px !important;
-  font-weight: 800 !important;
-  letter-spacing: -3px !important;
-  line-height: 1 !important;
-  box-shadow: none !important;
-}
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman h3 {
-  width: 100% !important;
-  margin: 0 0 8px !important;
-  color: #172033 !important;
-  font-size: 21px !important;
-  line-height: 1.25 !important;
-  font-weight: 700 !important;
-  text-align: center !important;
-}
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman .team-handle {
-  width: fit-content !important;
-  max-width: 100% !important;
-  margin: 2px auto !important;
-  padding: 5px 11px !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  background: #dcfce7 !important;
-  color: #15803d !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  line-height: 1.35 !important;
-  text-align: center !important;
-}
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman .team-role {
-  width: 100% !important;
-  margin: 0 0 16px !important;
-  color: #64748b !important;
-  font-size: 13px !important;
-  line-height: 1.55 !important;
-  text-align: center !important;
-}
-
-
-/* Abdul Rehman card: keep the shared team-card layout, remove all card decoration */
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  outline: 0 !important;
-}
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman .team-avatar-wrap {
-  background: #dcfce7 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-
-/* Abdul Rehman: transparent card; green photo backdrop only */
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  outline: 0 !important;
-}
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman .team-avatar-wrap {
-  background: #dcfce7 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  overflow: hidden !important;
-  border-radius: 50% !important;
-}
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman .team-avatar-wrap img {
-  width: 126px !important;
-  height: 126px !important;
-  min-width: 126px !important;
-  min-height: 126px !important;
-  max-width: 126px !important;
-  max-height: 126px !important;
-  object-fit: cover !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-}
-
-
-/* Abdul Rehman: no green card border or card/avatar background */
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  outline: 0 !important;
-}
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman .team-avatar-wrap,
-html body .team-section .team-container .team-grid > .team-card-abdul-rehman .team-avatar-link {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  outline: 0 !important;
-}
-
-
-/* FINAL OVERRIDE: Abdul Rehman must have no card or avatar tint/border */
-html body .team-section .team-container .team-grid .team-card.team-card-abdul-rehman,
-html body .team-section .team-container .team-grid .team-card.team-card-abdul-rehman:hover,
-html body .team-section .team-container .team-grid .team-card.team-card-abdul-rehman:focus,
-html body .team-section .team-container .team-grid .team-card.team-card-abdul-rehman:focus-within {
-  background: none !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-}
-html body .team-section .team-container .team-grid .team-card.team-card-abdul-rehman::before,
-html body .team-section .team-container .team-grid .team-card.team-card-abdul-rehman::after {
-  content: none !important;
-  display: none !important;
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-html body .team-section .team-container .team-grid .team-card.team-card-abdul-rehman .team-avatar-wrap,
-html body .team-section .team-container .team-grid .team-card.team-card-abdul-rehman .team-avatar-link,
-html body .team-section .team-container .team-grid .team-card.team-card-abdul-rehman .team-avatar-wrap:hover {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-html body .team-section .team-container .team-grid .team-card.team-card-abdul-rehman .team-avatar-wrap img {
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-
-
-/* Final alignment and avatar treatment for Abdul Rehman */
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman {
-  align-self: stretch !important;
-  transform: none;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap {
-  width: 108px !important;
-  height: 108px !important;
-  min-width: 108px !important;
-  min-height: 108px !important;
-  flex: 0 0 108px !important;
-  margin: 0 auto 20px !important;
-  background: #dcfce7 !important;
-  border: 4px solid #fff !important;
-  box-shadow: 0 0 0 3px #16a34a, 0 7px 18px rgba(15,23,42,.14) !important;
-  color: #16a34a !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center 35% !important;
-}
-
-
-/* Abdul Rehman: match the other team photos exactly; no circle backdrop or border */
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap {
-  box-sizing: border-box !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex: 0 0 170px !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 170px !important;
-  max-height: 170px !important;
-  margin: 0 auto 10px !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50% !important;
-  background: transparent !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap img.team-avatar-svg {
-  display: block !important;
-  flex: 0 0 126px !important;
-  width: 126px !important;
-  height: 126px !important;
-  min-width: 126px !important;
-  min-height: 126px !important;
-  max-width: 126px !important;
-  max-height: 126px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  object-position: center 35% !important;
-}
-
-
-/* Abdul Rehman: preserve the green avatar disc, remove only its added ring, and match the other cards */
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  align-self: start !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 250px !important;
-  min-width: 0 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  gap: 7px !important;
-  text-align: center !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap {
-  box-sizing: border-box !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex: 0 0 170px !important;
-  width: 170px !important;
-  height: 170px !important;
-  min-width: 170px !important;
-  min-height: 170px !important;
-  max-width: 170px !important;
-  max-height: 170px !important;
-  margin: 0 auto 8px !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50% !important;
-  background: #22c55e !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap img.team-avatar-svg {
-  display: block !important;
-  flex: 0 0 150px !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  object-position: center 35% !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman h3 {
-  width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  color: #172033 !important;
-  font-size: 18px !important;
-  line-height: 1.2 !important;
-  font-weight: 700 !important;
-  text-align: center !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-handle {
-  width: fit-content !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 5px 11px !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  background: #dcfce7 !important;
-  color: #15803d !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  line-height: 1.35 !important;
-  text-align: center !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-role {
-  width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  color: #64748b !important;
-  font-size: 13px !important;
-  line-height: 1.35 !important;
-  text-align: center !important;
-}
-
-/* Abdul Rehman: make the green circular backdrop clearly visible around the unchanged 150px photo */
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap {
-  box-sizing: border-box !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex: 0 0 190px !important;
-  width: 190px !important;
-  height: 190px !important;
-  min-width: 190px !important;
-  min-height: 190px !important;
-  max-width: 190px !important;
-  max-height: 190px !important;
-  margin: 0 auto 8px !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50% !important;
-  background: #22c55e !important;
-  background-color: #22c55e !important;
-  background-image: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap img.team-avatar-svg {
-  flex: 0 0 150px !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-}
-
-/* Abdul Rehman: render the green circle as a separate layer behind his photo */
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap {
-  position: relative !important;
-  isolation: isolate !important;
-  overflow: visible !important;
-  background: transparent !important;
-  background-color: transparent !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: #22c55e !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap img.team-avatar-svg {
-  position: relative !important;
-  z-index: 1 !important;
-  display: block !important;
-  flex: 0 0 150px !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50% !important;
-}
-
-
-/* Abdul Rehman: match the other team avatar circles and use a light-green backdrop */
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap {
-  box-sizing: border-box !important;
-  flex: 0 0 150px !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  position: relative !important;
-  overflow: visible !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  border-radius: 50% !important;
-  background: transparent !important;
-  background-color: transparent !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  width: 150px !important;
-  height: 150px !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: #d5f5ee !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap img.team-avatar-svg {
-  position: relative !important;
-  z-index: 1 !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  flex: 0 0 150px !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-
-
-/* Final team-card alignment: Abdul Rehman matches the shared card spacing and top position. */
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman {
-  align-self: stretch !important;
-  justify-content: flex-start !important;
-  box-sizing: border-box !important;
-  width: auto !important;
-  max-width: none !important;
-  min-height: 285px !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 30px 22px !important;
-  gap: 0 !important;
-  transform: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap {
-  box-sizing: border-box !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex: 0 0 170px !important;
-  width: 170px !important;
-  height: 170px !important;
-  min-width: 170px !important;
-  min-height: 170px !important;
-  max-width: 170px !important;
-  max-height: 170px !important;
-  margin: 0 auto 20px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  overflow: visible !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap::before {
-  inset: 10px !important;
-  width: 150px !important;
-  height: 150px !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap img.team-avatar-svg {
-  display: block !important;
-  flex: 0 0 150px !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  object-position: center 35% !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman h3 {
-  margin: 0 0 9px !important;
-  font-size: 21px !important;
-  line-height: 1.25 !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-handle {
-  margin: 0 0 9px !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-role {
-  margin: 0 0 14px !important;
-  font-size: 13px !important;
-  line-height: 1.5 !important;
-}
-
-
-/* Definitive team layout correction: keep all four profiles in one aligned desktop row. */
-@media (min-width: 1051px) {
-  html body .team-section .team-container .team-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-    gap: 22px !important;
-  }
-}
-@media (min-width: 761px) and (max-width: 1050px) {
-  html body .team-section .team-container .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-  }
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman {
-  position: relative !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  align-self: stretch !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  min-height: 285px !important;
-  height: 100% !important;
-  margin: 0 !important;
-  padding: 30px 22px !important;
-  gap: 0 !important;
-  box-sizing: border-box !important;
-  text-align: center !important;
-  transform: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap {
-  position: relative !important;
-  display: flex !important;
-  flex: 0 0 170px !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 170px !important;
-  height: 170px !important;
-  min-width: 170px !important;
-  min-height: 170px !important;
-  max-width: 170px !important;
-  max-height: 170px !important;
-  margin: 0 auto 20px !important;
-  padding: 0 !important;
-  overflow: visible !important;
-  border: 0 !important;
-  outline: 0 !important;
-  border-radius: 50% !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 10px !important;
-  width: 150px !important;
-  height: 150px !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: #d5f5ee !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman .team-avatar-wrap > img.team-avatar-svg {
-  position: relative !important;
-  display: block !important;
-  flex: 0 0 150px !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  object-position: center 35% !important;
-  box-shadow: none !important;
-  z-index: 1 !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > h3 {
-  width: 100% !important;
-  margin: 0 0 9px !important;
-  font-size: 21px !important;
-  line-height: 1.25 !important;
-  text-align: center !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-handle {
-  width: fit-content !important;
-  margin: 0 0 9px !important;
-  line-height: 1.35 !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-role {
-  width: 100% !important;
-  margin: 0 0 14px !important;
-  font-size: 13px !important;
-  line-height: 1.5 !important;
-}
-
-
-/* LAST OVERRIDE — normalize all four team cards and Abdul's portrait dimensions. */
-html body .team-section .team-container .team-grid {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  align-items: stretch !important;
-  justify-items: stretch !important;
-  gap: 22px !important;
-  width: 100% !important;
-  max-width: 1180px !important;
-  margin: 0 auto !important;
-}
-html body .team-section .team-container .team-grid > article.team-card {
-  position: relative !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  align-self: stretch !important;
-  justify-self: stretch !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  min-height: 190px !important;
-  height: 100% !important;
-  margin: 0 !important;
-  padding: 8px 10px 12px !important;
-  gap: 0 !important;
-  text-align: center !important;
-  transform: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman {
-  align-self: stretch !important;
-  justify-self: stretch !important;
-  margin: 0 !important;
-  padding: 8px 10px 12px !important;
-  min-height: 190px !important;
-  height: 100% !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-avatar-wrap {
-  position: relative !important;
-  display: flex !important;
-  flex: 0 0 170px !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  width: 170px !important;
-  height: 170px !important;
-  min-width: 170px !important;
-  min-height: 170px !important;
-  max-width: 170px !important;
-  max-height: 170px !important;
-  margin: 0 auto 12px !important;
-  padding: 0 !important;
-  overflow: visible !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-avatar-wrap::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 10px !important;
-  width: 150px !important;
-  height: 150px !important;
-  border-radius: 50% !important;
-  background: #d5f5ee !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-avatar-wrap > img.team-avatar-svg {
-  position: relative !important;
-  display: block !important;
-  flex: 0 0 150px !important;
-  box-sizing: border-box !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  object-position: center 35% !important;
-  box-shadow: none !important;
-  z-index: 1 !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > h3 {
-  width: 100% !important;
-  margin: 0 0 3px !important;
-  font-size: 18px !important;
-  line-height: 1.25 !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-handle {
-  margin: 0 0 3px !important;
-  line-height: 1.4 !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-role {
-  margin: 0 !important;
-  line-height: 1.4 !important;
-}
-@media (min-width: 761px) and (max-width: 1050px) {
-  html body .team-section .team-container .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-}
-@media (max-width: 760px) {
-  html body .team-section .team-container .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    width: 100% !important;
-    gap: 14px !important;
-  }
-  html body .team-section .team-container .team-grid > article.team-card {
-    width: 100% !important;
-    max-width: none !important;
-  }
-}
-
-
-/* Abdul Rehman portrait: hard clip the 150x150 photo inside the green 150px circle. */
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-avatar-wrap {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex: 0 0 170px !important;
-  width: 170px !important;
-  height: 170px !important;
-  min-width: 170px !important;
-  min-height: 170px !important;
-  max-width: 170px !important;
-  max-height: 170px !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: #d5f5ee !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-avatar-wrap::before {
-  content: none !important;
-  display: none !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-avatar-wrap > img.team-avatar-svg {
-  display: block !important;
-  flex: 0 0 150px !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  object-fit: cover !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-}
-
-
-/* Abdul Rehman ONLY: preserve the green 170px circle and size the photo to 150px. */
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-avatar-wrap {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  flex: 0 0 170px !important;
-  width: 170px !important;
-  height: 170px !important;
-  min-width: 170px !important;
-  min-height: 170px !important;
-  max-width: 170px !important;
-  max-height: 170px !important;
-  margin: 0 auto 12px !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: #d5f5ee !important;
-}
-html body .team-section .team-container .team-grid > article.team-card-abdul-rehman > .team-avatar-wrap > img.team-avatar-svg {
-  display: block !important;
-  box-sizing: border-box !important;
-  flex: 0 0 150px !important;
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px !important;
-  min-height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
